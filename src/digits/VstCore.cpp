@@ -1188,6 +1188,9 @@ void VstCore::setParameter(VstInt32 index, float value)
 #if !defined(FAUX_VST_HEADER) && !defined(NO_EDITOR)
         if (editor && index != kDelLoss)
             ((AEffGUIEditor*)editor)->setParameter(index, value);
+#elif defined(DIGITS_JUCE)
+        if (onEditorParameter && index != kDelLoss)
+            onEditorParameter(index, value);
 #endif
         return;
     }
@@ -1356,6 +1359,9 @@ void VstCore::setParameter(VstInt32 index, float value)
 #if !defined(FAUX_VST_HEADER) && !defined(NO_EDITOR)
 	if (editor && index != kDelLoss)
 		((AEffGUIEditor*)editor)->setParameter(index, value);
+#elif defined(DIGITS_JUCE)
+	if (onEditorParameter && index != kDelLoss)
+		onEditorParameter(index, value);
 #endif
 	
 	return;
@@ -1381,9 +1387,13 @@ void VstCore::getParameterDisplay(VstInt32 index, char *text)
 		strncpy(text, "INVALID", kVstMaxParamStrLen);
 		return;
 	}
-		
+
+	FormatParameterDisplay(index, m_simpleProgram[index], text);
+}
+
+void VstCore::FormatParameterDisplay(VstInt32 index, float value, char *text)
+{
 	paramNums_t param = (paramNums_t)index;
-	float value = m_simpleProgram[index];
 	
 	
 	//float2string(value*100.0f, text, kVstMaxParamStrLen);

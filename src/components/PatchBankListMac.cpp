@@ -9,11 +9,13 @@
 
 #include <algorithm>	// sort
 #include <dirent.h>
+#include <cstdlib>
 #include "PatchBankListMac.h"
 
 PatchBankList::PatchBankList()
 {
-	m_bankPrefix = "/Applications/Digits/Presets";
+	const char* home = getenv("HOME");
+	m_bankPrefix = std::string(home ? home : "") + "/Library/Application Support/Digits/Presets";
 }
 
 PatchBankList::~PatchBankList()

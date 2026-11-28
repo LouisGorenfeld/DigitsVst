@@ -10,7 +10,11 @@
 #ifndef _EDITWINDOW_H_
 #define _EDITWINDOW_H_
 
+#ifdef DIGITS_JUCE
+#include "vstgui_shim.h"
+#else
 #include "../vstgui/plugin-bindings/aeffguieditor.h"
+#endif
 #include "VstCore.h" // kNumParameters
 
 class EditorWindow : public AEffGUIEditor, public IControlListener

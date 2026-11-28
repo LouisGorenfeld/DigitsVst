@@ -14,6 +14,10 @@
 #ifndef _FAUX_VST_H_
 #define _FAUX_VST_H_
 
+#ifdef DIGITS_JUCE
+#include <functional>
+#endif
+
 #define vst_strncpy strncpy
 #define vst_strncat strncat
 
@@ -70,7 +74,15 @@ class AudioEffectX : public AudioEffect
 public:
 	AudioEffectX(audioMasterCallback audioMaster, int numPatches, int numParameters) {}
 	~AudioEffectX() {}
-	
+
+#ifdef DIGITS_JUCE
+	// Set by the JUCE wrapper; stands in for the host's display refresh.
+	std::function<void()> onUpdateDisplay;
+	void updateDisplay() { if (onUpdateDisplay) onUpdateDisplay(); }
+	// Stands in for VstCore notifying its VST2 editor of a parameter change.
+	std::function<void(int, float)> onEditorParameter;
+#endif
+
 protected:
 	void setNumInputs(int num) {}
 	void setNumOutputs(int num) {}
@@ -80,7 +92,9 @@ protected:
 	void programsAreChunks(bool yeah) {}
 	void suspend() {}
 	void resume() {}
+#ifndef DIGITS_JUCE
 	void updateDisplay() {}
+#endif
 };
 
 #endif

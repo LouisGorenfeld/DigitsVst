@@ -1,18 +1,32 @@
-# Digits VST
+# Digits
 
 http://www.extentofthejam.com/
 
 ## license
 
-Please read License.txt! :) Digits is licensed under the GPL. 
+Please read License.txt! :) Digits is licensed under the GPL.
 
-## building
+## building (macOS, JUCE)
 
-### prerequisites
+The plugin is built with JUCE (fetched by CMake) as AU, VST3 and a standalone
+app. Only the Xcode Command Line Tools, CMake and Ninja are required.
 
-You'll need the Steinberg VST SDK downloaded into the sdks/vstsdk2.4 directory.
+    cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+    cmake --build build
 
-### linux
+Artefacts land in `build/Digits_artefacts/Release/{AU,VST3,Standalone}`.
+Install them by copying `Digits.component` to `~/Library/Audio/Plug-Ins/Components`
+and `Digits.vst3` to `~/Library/Audio/Plug-Ins/VST3`.
 
-    cd linux
-    make -f Digits.make
+On first load the factory presets are unpacked to
+`~/Library/Application Support/Digits/Presets`; user patches are saved to its
+`User` folder.
+
+The engine (`src/components`, `src/digits`) is unchanged VST2-era code compiled
+against `src/components/FauxVst.h`; the original editor (`EditorWindow.cpp`)
+runs on a small VSTGUI-compatible layer implemented with JUCE in
+`src/juce/vstgui-shim`. `tools/DigitsTool.cpp` renders the editor to a PNG or a
+fixed MIDI phrase to raw audio, for checking changes without a DAW.
+
+The legacy `mac/`, `windows/` and `linux/` projects need the discontinued
+Steinberg VST2 SDK in `sdks/vstsdk2.4` and are kept for reference only.

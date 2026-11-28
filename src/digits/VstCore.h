@@ -9,7 +9,7 @@
 #define VERSION_PAT_MIN 0x2
 
 #ifdef FAUX_VST_HEADER
-#include "FauxVST.h"
+#include "FauxVst.h"
 #else
 #include "public.sdk/source/vst2.x/audioeffectx.h"
 #endif
@@ -211,6 +211,8 @@ public:
 	virtual float getParameter(VstInt32 index);
 	virtual void getParameterLabel(VstInt32 index, char *text);
 	virtual void getParameterDisplay(VstInt32 index, char *text);
+	// Formats an arbitrary value of a parameter the way getParameterDisplay does.
+	static void FormatParameterDisplay(VstInt32 index, float value, char *text);
 	virtual void getParameterName(VstInt32 index, char *text);
 	virtual void setSampleRate(float sR);
 	virtual void setBlockSize(VstInt32 blockSize);
